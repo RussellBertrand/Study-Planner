@@ -59,7 +59,8 @@ Study-Planner/
 │       ├── screens/            # 6 layar utama (Login, Dashboard, Tasks, Schedule, Courses, Profile)
 │       ├── context/            # State management global (AuthContext & TaskContext)
 │       └── services/api.js     # Fetch dengan AbortController timeout + AsyncStorage fallback
-├── doc/TESTING_CHECKLIST.md   
+├── doc/
+│   ├── TESTING_CHECKLIST.md    # Skenario verifikasi alur utama pada Web Admin, Backend API dan Mobile App
 ├── vercel.json                 # Konfigurasi routing unified deployment (Web + Backend API)
 ├── project-submission-guide.md # Panduan milestone & dokumen desain Capstone
 └── README.md                   # Dokumentasi proyek
