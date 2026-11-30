@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="60%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="markAccent" x1="18" y1="8" x2="30" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="markShadow" x="-10%" y="-10%" width="130%" height="130%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#4F46E5" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Rounded Base Icon -->
+  <rect width="48" height="48" rx="14" fill="url(#markGrad)" filter="url(#markShadow)"/>
+  <rect x="1" y="1" width="46" height="46" rx="13" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+  <!-- Stylized Book Wings / Foundations -->
+  <path d="M12 32.5C15.5 30 19 30 24 32.5C29 30 32.5 30 36 32.5V17.5C32.5 15 29 15 24 17.5C19 15 15.5 15 12 17.5V32.5Z" 
+        fill="white" fill-opacity="0.96"/>
+  <path d="M24 17.5V32.5" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Upward Rocket Arrow / Catalyst of Growth -->
+  <path d="M24 9L29 17L24 15L19 17L24 9Z" fill="url(#markAccent)"/>
+  
+  <!-- Subtle North Star sparkle -->
+  <path d="M34 8L34.8 10.2L37 11L34.8 11.8L34 14L33.2 11.8L31 11L33.2 10.2L34 8Z" fill="#FDE047"/>
+</svg>

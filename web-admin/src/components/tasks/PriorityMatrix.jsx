@@ -40,8 +40,8 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
       id: 'q1',
       title: 'Kuadran I: Mendesak & Penting',
       subtitle: 'Kerjakan Segera (Do First)',
-      colorClass: 'border-rose-300 bg-rose-50/30',
-      badgeClass: 'bg-rose-100 text-rose-800',
+      colorClass: 'border-rose-300 dark:border-rose-800 bg-rose-50/30 dark:bg-rose-950/20',
+      badgeClass: 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-300',
       tasks: q1Tasks,
       desc: 'Tenggat waktu sangat dekat (≤ 2 hari) dengan prioritas tinggi.',
     },
@@ -49,8 +49,8 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
       id: 'q2',
       title: 'Kuadran II: Penting, Tidak Mendesak',
       subtitle: 'Jadwalkan Teratur (Schedule / Plan)',
-      colorClass: 'border-indigo-300 bg-indigo-50/30',
-      badgeClass: 'bg-indigo-100 text-indigo-800',
+      colorClass: 'border-indigo-300 dark:border-indigo-800 bg-indigo-50/30 dark:bg-indigo-950/20',
+      badgeClass: 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300',
       tasks: q2Tasks,
       desc: 'Proyek berbobot tinggi dengan sisa waktu cukup untuk dikerjakan bertahap.',
     },
@@ -58,8 +58,8 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
       id: 'q3',
       title: 'Kuadran III: Mendesak, Kurang Penting',
       subtitle: 'Selesaikan Cepat (Delegate / Quick Wins)',
-      colorClass: 'border-amber-300 bg-amber-50/30',
-      badgeClass: 'bg-amber-100 text-amber-800',
+      colorClass: 'border-amber-300 dark:border-amber-800 bg-amber-50/30 dark:bg-amber-950/20',
+      badgeClass: 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300',
       tasks: q3Tasks,
       desc: 'Tugas dengan tenggat dekat namun berbobot nilai atau prioritas ringan.',
     },
@@ -67,8 +67,8 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
       id: 'q4',
       title: 'Kuadran IV: Tidak Mendesak & Ringan',
       subtitle: 'Pangkas / Arsip (Eliminate / Backlog)',
-      colorClass: 'border-slate-300 bg-slate-50/50',
-      badgeClass: 'bg-slate-200 text-slate-700',
+      colorClass: 'border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40',
+      badgeClass: 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
       tasks: q4Tasks,
       desc: 'Aktivitas opsional, tugas tuntas, atau agenda belajar fleksibel.',
     },
@@ -78,10 +78,10 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-display">
             Matriks Prioritas Eisenhower (Urgency vs Importance)
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Sistem pengelompokan otomatis tugas Anda ke dalam 4 kuadran manajemen waktu strategis.
           </p>
         </div>
@@ -97,39 +97,39 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="font-bold text-xs sm:text-sm text-slate-900 font-display">
+                  <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white font-display">
                     {quad.title}
                   </h4>
-                  <p className="text-[11px] font-semibold text-slate-600">{quad.subtitle}</p>
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">{quad.subtitle}</p>
                 </div>
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${quad.badgeClass}`}>
                   {quad.tasks.length}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 leading-normal">{quad.desc}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">{quad.desc}</p>
             </div>
 
             {/* Task Items inside Quadrant */}
             <div className="space-y-2 flex-1">
               {quad.tasks.length === 0 ? (
-                <div className="h-24 flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl bg-white/60">
+                <div className="h-24 flex items-center justify-center text-xs text-slate-400 dark:text-slate-500 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-white/60 dark:bg-slate-900/60">
                   Tidak ada tugas pada kuadran ini
                 </div>
               ) : (
                 quad.tasks.map((task) => (
                   <div
                     key={task.id}
-                    className="p-3 bg-white border border-slate-200/90 rounded-xl shadow-xs flex items-center justify-between text-xs gap-2"
+                    className="p-3 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs flex items-center justify-between text-xs gap-2"
                   >
                     <div className="space-y-0.5 flex-1 min-w-0">
                       <p
                         className={`font-semibold truncate ${
-                          task.status === 'completed' ? 'line-through text-slate-400' : 'text-slate-800'
+                          task.status === 'completed' ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'
                         }`}
                       >
                         {task.title}
                       </p>
-                      <div className="flex items-center gap-2 text-[10px] text-slate-400">
+                      <div className="flex items-center gap-2 text-[10px] text-slate-400 dark:text-slate-500">
                         <span>{task.subject || 'Umum'}</span>
                         <span>•</span>
                         <span>{task.deadline || 'Tanpa deadline'}</span>
@@ -141,8 +141,8 @@ export default function PriorityMatrix({ tasks = [], onToggleTaskStatus }) {
                         onClick={() => onToggleTaskStatus(task)}
                         className={`px-2 py-1 rounded-md text-[10px] font-bold transition-colors whitespace-nowrap ${
                           task.status === 'completed'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
                         {task.status === 'completed' ? '✓ Selesai' : '○ Tandai'}

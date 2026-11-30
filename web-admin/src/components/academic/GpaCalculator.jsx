@@ -120,19 +120,19 @@ export default function GpaCalculator({ currentUser }) {
     totalCumulativeCredits > 0 ? (totalCumulativePoints / totalCumulativeCredits).toFixed(2) : '0.00';
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-sm space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-display">
             Kalkulator Target IPK & Bobot Nilai
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Simulasikan bobot nilai tugas, quiz, UTS, dan UAS terhadap perkiraan indeks prestasi semester.
           </p>
         </div>
         <button
           onClick={handleAddCourse}
-          className="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold transition-colors flex items-center gap-1.5 w-fit"
+          className="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-xs font-semibold transition-colors flex items-center gap-1.5 w-fit"
         >
           + Tambah Matkul
         </button>
@@ -140,46 +140,46 @@ export default function GpaCalculator({ currentUser }) {
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
-          <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/60">
+          <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
             Simulasi IPS Semester Ini
           </span>
-          <div className="text-3xl font-extrabold text-indigo-950 font-display mt-1">
-            {semesterGPA} <span className="text-xs font-normal text-indigo-700">/ 4.00</span>
+          <div className="text-3xl font-extrabold text-indigo-950 dark:text-indigo-200 font-display mt-1">
+            {semesterGPA} <span className="text-xs font-normal text-indigo-700 dark:text-indigo-400">/ 4.00</span>
           </div>
-          <span className="text-[11px] text-indigo-600 font-medium">
+          <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
             Beban: {semesterCredits} SKS aktif
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
-          <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/60">
+          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             Proyeksi IPK Kumulatif
           </span>
-          <div className="text-3xl font-extrabold text-emerald-950 font-display mt-1">
-            {cumulativeGPA} <span className="text-xs font-normal text-emerald-700">/ 4.00</span>
+          <div className="text-3xl font-extrabold text-emerald-950 dark:text-emerald-200 font-display mt-1">
+            {cumulativeGPA} <span className="text-xs font-normal text-emerald-700 dark:text-emerald-400">/ 4.00</span>
           </div>
-          <span className="text-[11px] text-emerald-700 font-medium">
+          <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
             Total Akumulasi: {totalCumulativeCredits} SKS
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+          <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             Data IPK Sebelumnya
           </span>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div>
-              <label className="text-[10px] text-slate-400 block">SKS Lulus:</label>
+              <label className="text-[10px] text-slate-400 dark:text-slate-400 block">SKS Lulus:</label>
               <input
                 type="number"
                 value={priorCredits}
                 onChange={(e) => setPriorCredits(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                className="w-full px-2 py-1 text-xs border rounded-lg bg-white"
+                className="w-full px-2 py-1 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
             <div>
-              <label className="text-[10px] text-slate-400 block">IPK Lama:</label>
+              <label className="text-[10px] text-slate-400 dark:text-slate-400 block">IPK Lama:</label>
               <input
                 type="number"
                 step="0.01"
@@ -187,7 +187,7 @@ export default function GpaCalculator({ currentUser }) {
                 max="4"
                 value={priorGPA}
                 onChange={(e) => setPriorGPA(parseFloat(e.target.value) || 0)}
-                className="w-full px-2 py-1 text-xs border rounded-lg bg-white"
+                className="w-full px-2 py-1 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function GpaCalculator({ currentUser }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-slate-50 text-slate-500 border-y border-slate-200">
+            <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-y border-slate-200 dark:border-slate-800">
               <th className="py-2.5 px-3 font-semibold">Mata Kuliah</th>
               <th className="py-2.5 px-2 font-semibold text-center w-16">SKS</th>
               <th className="py-2.5 px-2 font-semibold text-center w-20">Tugas (25%)</th>
@@ -210,15 +210,15 @@ export default function GpaCalculator({ currentUser }) {
               <th className="py-2.5 px-2 font-semibold text-center w-10"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {calculatedCourses.map((c) => (
-              <tr key={c.id} className="hover:bg-slate-50/70 transition-colors">
+              <tr key={c.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                 <td className="py-3 px-3">
                   <input
                     type="text"
                     value={c.name}
                     onChange={(e) => handleScoreChange(c.id, 'name', e.target.value)}
-                    className="w-full font-semibold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none"
+                    className="w-full font-semibold text-slate-900 dark:text-white bg-transparent border-b border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-indigo-500 focus:outline-none"
                   />
                 </td>
                 <td className="py-3 px-2 text-center">
@@ -228,7 +228,7 @@ export default function GpaCalculator({ currentUser }) {
                     max="6"
                     value={c.credits}
                     onChange={(e) => handleScoreChange(c.id, 'credits', e.target.value)}
-                    className="w-12 text-center p-1 rounded border border-slate-200 bg-white"
+                    className="w-12 text-center p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                   />
                 </td>
                 <td className="py-3 px-2 text-center">
@@ -238,7 +238,7 @@ export default function GpaCalculator({ currentUser }) {
                     max="100"
                     value={c.assignments}
                     onChange={(e) => handleScoreChange(c.id, 'assignments', e.target.value)}
-                    className="w-14 text-center p-1 rounded border border-slate-200 bg-white"
+                    className="w-14 text-center p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                   />
                 </td>
                 <td className="py-3 px-2 text-center">
@@ -248,7 +248,7 @@ export default function GpaCalculator({ currentUser }) {
                     max="100"
                     value={c.quizzes}
                     onChange={(e) => handleScoreChange(c.id, 'quizzes', e.target.value)}
-                    className="w-14 text-center p-1 rounded border border-slate-200 bg-white"
+                    className="w-14 text-center p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                   />
                 </td>
                 <td className="py-3 px-2 text-center">
@@ -258,7 +258,7 @@ export default function GpaCalculator({ currentUser }) {
                     max="100"
                     value={c.midterm}
                     onChange={(e) => handleScoreChange(c.id, 'midterm', e.target.value)}
-                    className="w-14 text-center p-1 rounded border border-slate-200 bg-white"
+                    className="w-14 text-center p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                   />
                 </td>
                 <td className="py-3 px-2 text-center">
@@ -268,22 +268,22 @@ export default function GpaCalculator({ currentUser }) {
                     max="100"
                     value={c.finalExam}
                     onChange={(e) => handleScoreChange(c.id, 'finalExam', e.target.value)}
-                    className="w-14 text-center p-1 rounded border border-slate-200 bg-white"
+                    className="w-14 text-center p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                   />
                 </td>
-                <td className="py-3 px-2 text-center font-bold text-slate-700">
+                <td className="py-3 px-2 text-center font-bold text-slate-700 dark:text-slate-300">
                   {c.finalScore}
                 </td>
                 <td className="py-3 px-2 text-center">
                   <span
                     className={`inline-block px-2 py-0.5 rounded font-extrabold text-xs ${
                       c.grade.startsWith('A')
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                         : c.grade.startsWith('B')
-                        ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                        ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800'
                         : c.grade.startsWith('C')
-                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                        : 'bg-rose-50 text-rose-700 border border-rose-200'
+                        ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800'
+                        : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800'
                     }`}
                   >
                     {c.grade} ({c.point})

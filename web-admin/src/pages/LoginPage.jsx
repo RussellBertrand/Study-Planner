@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api, setAuthToken, setStoredUser } from '../api';
+import Logo from '../components/common/Logo';
 
 export default function LoginPage({ setCurrentUser }) {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -97,16 +98,8 @@ export default function LoginPage({ setCurrentUser }) {
 
           {/* Header Brand */}
           <div className="relative z-10">
-            <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
-              </div>
-              <span className="font-extrabold text-xl tracking-tight font-display text-white">
-                Belajar<span className="text-blue-200">Aje</span>
-              </span>
+            <Link to="/" className="inline-flex items-center group">
+              <Logo size="md" inverted />
             </Link>
 
             {/* Content Area */}

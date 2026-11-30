@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import CourseCardImage from '../components/common/CourseCardImage';
 import {
   CATEGORIES,
   VALUE_PROPOSITIONS,
@@ -206,11 +207,15 @@ export default function HomePage({ currentUser, onLogout }) {
 
           <div className="courses-grid">
             {filtered.map((course) => (
-              <article key={course.id} className="course-card">
-                <div className="course-thumb-wrap">
-                  <img src={course.thumbnail} alt={course.title} className="course-thumb" />
+              <article key={course.id} className="course-card group">
+                <div className="course-thumb-wrap relative">
+                  <CourseCardImage
+                    src={course.thumbnail}
+                    alt={course.title}
+                    category={course.category}
+                    duration={course.duration}
+                  />
                   <span className={`course-badge-tag badge-${course.badgeType}`}>{course.badge}</span>
-                  <span className="course-duration-tag">{course.duration}</span>
                 </div>
 
                 <div className="course-card-body">
