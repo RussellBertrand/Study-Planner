@@ -7,17 +7,31 @@ Aplikasi manajemen tugas belajar cerdas yang menghubungkan **Mahasiswa/Siswa** d
 
 ## 👥 Tim Pengembang (Kelompok 4)
 
-| Nama Lengkap | NIM | Peran Utama |
-|---|---|---|
-| **Jason Benaia Hamonangan Simanjuntak** | 01881250045 | Web Admin Frontend |
-| **Joy Cristian Sinaga** | 01881250048 | Backend & Database Architect |
-| **Russell Betrand Victorio Pakpahan** | 01881250053 | System Integration & Deployment |
+| Nama Lengkap                            | NIM         | Peran Utama                     |
+| --------------------------------------- | ----------- | ------------------------------- |
+| **Jason Benaia Hamonangan Simanjuntak** | 01881250045 | Web Admin Frontend              |
+| **Joy Cristian Sinaga**                 | 01881250048 | Backend & Database Architect    |
+| **Russell Betrand Victorio Pakpahan**   | 01881250053 | System Integration & Deployment |
 
 ---
 
 ## 🏗️ Arsitektur Sistem (3 Komponen)
 
 Sistem dirancang modular menjadi tiga komponen independen:
+
+```mermaid
+flowchart TD
+    Web["Web Admin App (web-admin/)<br/>React + Vite<br/>Vercel / localhost:5173"]
+    Mobile["Mobile App (app/)<br/>React Native + Expo SDK 58<br/>Expo Go / Android & iOS"]
+    API["Shared REST API (backend/server.js)<br/>Node.js + Express + JWT Auth (middleware.js)<br/>/auth, /tasks, /schedules, /admin, /ai<br/>Render / localhost:3000"]
+    DB[("Database (backend/database.sqlite & db.js)<br/>SQLite Relational Database<br/>File Lokal di Server Backend")]
+    AI["AI Service (backend/aiService.js)<br/>Google Gemini API<br/>Google Cloud API"]
+
+    Web <-->|"HTTPS / REST JSON + JWT"| API
+    Mobile <-->|"HTTPS / REST JSON + JWT"| API
+    API <-->|"SQL Queries (db.js)"| DB
+    API <-->|"HTTPS API Request / Response"| AI
+```
 
 ```
 Study-Planner/
@@ -34,6 +48,7 @@ Study-Planner/
 ## 🚀 Panduan Menjalankan Sistem Secara Lokal
 
 ### Prasyarat
+
 - [Node.js](https://nodejs.org/) versi 18 atau lebih baru
 - npm versi 9 atau lebih baru
 
@@ -100,21 +115,23 @@ copy .env.example .env
 ```
 
 Contoh konfigurasi `.env`:
+
 ```env
 EXPO_PUBLIC_API_URL=http://192.168.1.100:3000/api
 ```
 
 > ⚠️ **Penting untuk Expo Go di HP Fisik:**  
 > Jangan gunakan `localhost` karena pada HP fisik, `localhost` akan mengarah ke HP itu sendiri. Gunakan IP lokal laptop Anda dan pastikan HP serta laptop terhubung ke jaringan Wi-Fi yang sama.
-> 
-> *Catatan:* Aplikasi juga dilengkapi **Resilient Offline/Demo Mode** otomatis menggunakan AsyncStorage jika backend sedang offline.
+>
+> _Catatan:_ Aplikasi juga dilengkapi **Resilient Offline/Demo Mode** otomatis menggunakan AsyncStorage jika backend sedang offline.
 
 Jalankan Expo development server:
+
 ```bash
 npx expo start
 ```
 
-- **Android:** Buka aplikasi **Expo Go**, ketuk *"Scan QR code"*, dan pindai QR code yang tampil di terminal.
+- **Android:** Buka aplikasi **Expo Go**, ketuk _"Scan QR code"_, dan pindai QR code yang tampil di terminal.
 - **iOS:** Buka aplikasi **Kamera bawaan**, arahkan ke QR code, lalu ketuk notifikasi untuk membuka di **Expo Go**.
 - **Web Preview:** Tekan tombol `w` di terminal untuk menjalankan versi web.
 
@@ -122,13 +139,13 @@ npx expo start
 
 ## 🔐 Akun Demo untuk Pengujian
 
-Database sudah dilengkapi akun bawaan (*seeded data*):
+Database sudah dilengkapi akun bawaan (_seeded data_):
 
-| Role | Username | Password | Deskripsi Akses |
-|---|---|---|---|
-| **Mentor / Admin** | `admin` | `admin123` | Akses penuh melihat semua tugas mahasiswa & kontrol status |
-| **Siswa / User** | `siswa` | `siswa123` | Mengelola tugas mandiri, menambah tugas, cek prioritas |
-| **Siswa / User** | `budi` | `321` | Akun mahasiswa kedua untuk simulasi multi-pengguna |
+| Role               | Username | Password   | Deskripsi Akses                                            |
+| ------------------ | -------- | ---------- | ---------------------------------------------------------- |
+| **Mentor / Admin** | `admin`  | `admin123` | Akses penuh melihat semua tugas mahasiswa & kontrol status |
+| **Siswa / User**   | `siswa`  | `siswa123` | Mengelola tugas mandiri, menambah tugas, cek prioritas     |
+| **Siswa / User**   | `budi`   | `321`      | Akun mahasiswa kedua untuk simulasi multi-pengguna         |
 
 > 💡 **Tip:** Pada halaman Login, tersedia tombol **"Demo 1-Klik"** untuk masuk secara instan tanpa perlu mengetik manual.
 
@@ -139,13 +156,15 @@ Database sudah dilengkapi akun bawaan (*seeded data*):
 Backend berjalan di `http://localhost:3000` dengan endpoint berikut:
 
 ### Autentikasi & Profil (`/api/auth`)
+
 - `POST /api/auth/register` — Pendaftaran pengguna baru (`user` atau `admin`)
 - `POST /api/auth/login` — Login pengguna & menghasilkan token JWT
-- `GET /api/auth/me` — Mengambil data profil pengguna yang sedang login (*Auth Bearer*)
+- `GET /api/auth/me` — Mengambil data profil pengguna yang sedang login (_Auth Bearer_)
 - `PUT /api/auth/profile` — Mengupdate profil (nama, bio, avatar)
 - `PUT /api/auth/password` — Mengubah kata sandi pengguna dengan verifikasi bcrypt
 
 ### Manajemen Tugas / Tasks (`/api/tasks`)
+
 - `GET /api/tasks` — Mengambil daftar tugas (Admin: semua tugas; User: tugas pribadi)
 - `GET /api/tasks/:id` — Mengambil detail satu tugas
 - `POST /api/tasks` — Menambah tugas baru (judul, mata kuliah, deadline, prioritas, status)
@@ -153,17 +172,20 @@ Backend berjalan di `http://localhost:3000` dengan endpoint berikut:
 - `DELETE /api/tasks/:id` — Menghapus tugas dari sistem
 
 ### Manajemen Jadwal Perkuliahan (`/api/schedules`)
+
 - `GET /api/schedules` — Mengambil jadwal mingguan (opsional filter `?day=Senin`)
 - `POST /api/schedules` — Menambahkan agenda perkuliahan baru
 - `PUT /api/schedules/:id` — Mengupdate jadwal perkuliahan
 - `DELETE /api/schedules/:id` — Menghapus jadwal
 
 ### Admin Control Panel (`/api/admin`)
+
 - `GET /api/admin/users` — Mengambil daftar pengguna dan metrik pengerjaan tugas siswa (khusus `admin`)
 - `GET /api/admin/stats` — Mengambil statistik platform menyeluruh (khusus `admin`)
 - `DELETE /api/admin/users/:id` — Menghapus pengguna dari sistem (khusus `admin`)
 
 ### StudyMate AI Assistant (`/api/ai`)
+
 - `POST /api/ai/chat` — Berinteraksi dengan asisten AI kontekstual real-time (menganalisis tugas aktual, deadline mendesak, jadwal kuliah)
 - `POST /api/ai/action/confirm` — Mengeksekusi proposal aksi cerdas (tambah tugas/jadwal) setelah konfirmasi pengguna
 - `GET /api/ai/history` — Mengambil riwayat percakapan AI
@@ -174,9 +196,10 @@ Backend berjalan di `http://localhost:3000` dengan endpoint berikut:
 ## 🤖 StudyMate AI — Fitur Asisten Cerdas
 
 StudyMate AI adalah asisten belajar cerdas yang hadir di Web dan Mobile:
+
 1. **Analisis Kontekstual Real-time:** Menganalisis data tugas aktif, deadline mendesak (<= 3 hari), dan jadwal perkuliahan secara langsung dari database pengguna.
-2. **Actionable Proposals (Human-in-the-Loop):** AI dapat mengusulkan pembuatan tugas atau pembaruan status, dan **hanya akan mengeksekusi** setelah pengguna menekan tombol *"Konfirmasi"* secara eksplisit.
-3. **Dual Intelligence Engine:** Mendukung OpenAI API (`OPENAI_API_KEY`) atau mesin inferensi heuristik kontekstual bawaan (*zero extra cost / offline resilient*).
+2. **Actionable Proposals (Human-in-the-Loop):** AI dapat mengusulkan pembuatan tugas atau pembaruan status, dan **hanya akan mengeksekusi** setelah pengguna menekan tombol _"Konfirmasi"_ secara eksplisit.
+3. **Dual Intelligence Engine:** Mendukung OpenAI API (`OPENAI_API_KEY`) atau mesin inferensi heuristik kontekstual bawaan (_zero extra cost / offline resilient_).
 
 ---
 

@@ -80,11 +80,11 @@ export default function LoginPage({ setCurrentUser }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans antialiased text-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/70 to-indigo-100/80 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/60 flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans antialiased text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Background Decorative Glow */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-600/15 rounded-full blur-[130px]" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-600/15 rounded-full blur-[130px]" />
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-400/20 dark:bg-blue-600/15 rounded-full blur-[130px]" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-400/20 dark:bg-indigo-600/15 rounded-full blur-[130px]" />
       </div>
 
       {/* Main Centered Floating Card Split Layout */}
@@ -104,7 +104,7 @@ export default function LoginPage({ setCurrentUser }) {
 
             {/* Content Area */}
             <div className="mt-8 space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight font-display leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight font-display leading-tight text-white">
                 Start your Journey
               </h2>
               <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed max-w-xs">
