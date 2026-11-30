@@ -34,14 +34,48 @@ flowchart TD
 ```
 
 ```
+### Struktur Direktori Proyek
+
+```text
 Study-Planner/
-├── web-admin/           # Web Frontend Admin & Dashboard (React + Vite)
-├── backend/             # RESTful API Server (Node.js Express + SQLite + JWT Auth)
-├── app/                 # Mobile Application (React Native + Expo SDK 58 untuk Android & iOS)
-├── project-submission-guide.md # Panduan milestone Capstone UAS
-├── .gitignore           # Mengabaikan node_modules, .env, database sqlite, & build dist
-└── README.md            # Dokumentasi proyek
+├── web-admin/                  # Web Frontend Admin & Student Dashboard (React + Vite)
+│   ├── src/
+│   │   ├── pages/              # 11 halaman (Home, Login, Dashboard, Tasks, Schedule, Pomodoro, Admin, dll.)
+│   │   ├── components/         # Komponen modular (chat/, tasks/, common/, pomodoro/, academic/)
+│   │   ├── hooks/              # Custom React hooks
+│   │   └── api.js              # API client terpusat + localStorage offline fallback
+├── backend/                    # RESTful API Server (Node.js + Express + SQLite + JWT)
+│   ├── server.js               # Entry point Express & mounting seluruh route
+│   ├── db.js                   # Inisialisasi skema SQLite & auto-seeding akun/data demo
+│   ├── middleware.js           # Autentikasi JWT (authenticateToken) & RBAC (requireRole)
+│   ├── authRoutes.js           # Endpoint register, login, profil, & ganti password
+│   ├── taskRoutes.js           # Endpoint CRUD tugas mahasiswa
+│   ├── scheduleRoutes.js       # Endpoint CRUD jadwal perkuliahan mingguan
+│   ├── adminRoutes.js          # Endpoint monitoring & statistik khusus Mentor/Admin
+│   ├── aiRoutes.js             # Endpoint StudyMate AI chat, riwayat, & konfirmasi aksi
+│   └── aiService.js            # Injeksi konteks real-time, OpenAI integration, & fallback engine
+├── app/                        # Mobile Application (React Native + Expo SDK 58)
+│   └── src/
+│       ├── screens/            # 6 layar utama (Login, Dashboard, Tasks, Schedule, Courses, Profile)
+│       ├── context/            # State management global (AuthContext & TaskContext)
+│       └── services/api.js     # Fetch dengan AbortController timeout + AsyncStorage fallback
+├── vercel.json                 # Konfigurasi routing unified deployment (Web + Backend API)
+├── project-submission-guide.md # Panduan milestone & dokumen desain Capstone
+└── README.md                   # Dokumentasi proyek
 ```
+
+---
+
+## 🗄️ Skema Database Relasional (SQLite)
+
+Database (`backend/database.sqlite`) diinisialisasi otomatis oleh `backend/db.js` dengan relasi *foreign key* (`ON DELETE CASCADE`):
+
+| Tabel | Kolom Utama | Fungsi |
+| :--- | :--- | :--- |
+| **`users`** | `id`, `username`, `password_hash`, `name`, `role`, `bio`, `avatar_url`, `created_at` | Menyimpan akun `user` (mahasiswa) dan `admin` (mentor) dengan password ter-hash `bcryptjs`. |
+| **`tasks`** | `id`, `user_id`, `title`, `subject`, `deadline`, `priority`, `status`, `created_at` | Menyimpan daftar tugas belajar per mahasiswa (`low`/`medium`/`high`, `pending`/`in_progress`/`completed`). |
+| **`schedules`** | `id`, `user_id`, `day`, `subject`, `start_time`, `end_time`, `room`, `lecturer` | Menyimpan jadwal kuliah mingguan (`Senin`–`Minggu`) untuk ditampilkan di Web, Mobile, & konteks AI. |
+| **`chat_messages`** | `id`, `user_id`, `sender`, `text`, `action_payload`, `created_at` | Menyimpan riwayat percakapan **StudyMate AI** dan proposal aksi berbasis JSON. |
 
 ---
 
@@ -197,9 +231,9 @@ Backend berjalan di `http://localhost:3000` dengan endpoint berikut:
 
 StudyMate AI adalah asisten belajar cerdas yang hadir di Web dan Mobile:
 
-1. **Analisis Kontekstual Real-time:** Menganalisis data tugas aktif, deadline mendesak (<= 3 hari), dan jadwal perkuliahan secara langsung dari database pengguna.
-2. **Actionable Proposals (Human-in-the-Loop):** AI dapat mengusulkan pembuatan tugas atau pembaruan status, dan **hanya akan mengeksekusi** setelah pengguna menekan tombol _"Konfirmasi"_ secara eksplisit.
-3. **Dual Intelligence Engine:** Mendukung OpenAI API (`OPENAI_API_KEY`) atau mesin inferensi heuristik kontekstual bawaan (_zero extra cost / offline resilient_).
+1. **Injeksi Konteks Real-Time (`getUserContext`):** Membaca tugas aktif, tenggat waktu mendesak ($\le 3$ hari), tingkat penyelesaian tugas, dan jadwal kuliah mingguan pengguna langsung dari SQLite sebelum menyusun jawaban.
+2. **Human-in-the-Loop Action Proposals:** AI dapat mengusulkan pembuatan tugas baru, perubahan status tugas, atau penambahan jadwal kuliah, dan **hanya menulis ke database** setelah pengguna menekan tombol **Konfirmasi** secara eksplisit.
+3. **Dual Intelligence Engine:** Menggunakan **OpenAI (`gpt-4o-mini`)** apabila `OPENAI_API_KEY` dikonfigurasi, serta otomatis beralih ke **Contextual Heuristic Engine** bawaan sehingga fitur AI tetap responsif tanpa ketergantungan kunci API eksternal.
 
 ---
 
